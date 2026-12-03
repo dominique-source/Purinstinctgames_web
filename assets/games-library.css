@@ -41,3 +41,22 @@
 .library-game-meta{font-size:13px!important;color:#b9b9b2!important;flex:initial!important}
 .library-draft-link{display:inline-block;text-decoration:none}
 .library-game .library-status:hover{border-color:#ccff00;color:#ccff00}
+
+
+/* Five-zone visual index — existing branded installation renders. */
+.library-zone-grid{grid-template-columns:1fr;gap:12px;max-width:1120px}
+.library-zone,.library-zone:first-child{grid-column:auto;min-height:0;display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);background:#101010;border:1px solid #3b3b3b;border-right:4px solid var(--zone-accent);overflow:hidden;text-decoration:none;isolation:isolate}
+.library-zone-visual{display:grid;place-items:center;min-width:0;background:#090909;overflow:hidden}
+.library-zone-visual img{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:contain;filter:none;z-index:auto;transition:transform .25s ease}
+.library-zone:hover img,.library-zone:focus-visible img{transform:scale(1.025);filter:none}
+.library-zone-overlay{position:static;inset:auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:#111;padding:clamp(16px,3vw,36px);min-width:0;border-left:1px solid var(--zone-accent)}
+.library-zone-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.library-zone-number{color:var(--zone-accent);font:italic 900 clamp(34px,5vw,62px)/.9 "Barlow Condensed",Impact,sans-serif}
+.library-zone .library-count{color:var(--zone-accent);font-size:12px}
+.library-zone h2{font-size:clamp(29px,4vw,56px);line-height:.95;margin:10px 0;color:#f4f4ef}
+.library-zone-desc{font-size:clamp(14px,1.6vw,18px);line-height:1.4;margin:0 0 16px;color:#d2d2d2}
+.library-zone .library-linktext{color:var(--zone-accent)}
+.library-zone:hover,.library-zone:focus-visible{border-color:var(--zone-accent);outline-color:var(--zone-accent)}
+.library-zone-banner{width:100%;max-width:900px;max-height:none;object-fit:contain;background:#101010;border-bottom:4px solid var(--zone-accent,#ccff00)}
+@media(max-width:600px){.library-zone,.library-zone:first-child{grid-template-columns:1fr;border-right:1px solid #3b3b3b;border-bottom:3px solid var(--zone-accent)}.library-zone-overlay{border-left:0;border-top:1px solid var(--zone-accent)}.library-zone-visual img{aspect-ratio:auto}.library-zone h2{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.library-zone-visual img{transition:none}.library-zone:hover img,.library-zone:focus-visible img{transform:none}}
