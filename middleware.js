@@ -93,6 +93,33 @@ function getCookie(request, name) {
 export default async function middleware(request) {
   const url = new URL(request.url);
   const { pathname } = url;
+
+  // Dedicated games-library access, independent of the organizer email session.
+  let gamesPath=pathname;
+  try{gamesPath=decodeURIComponent(pathname);}catch{}
+  const gamesPage=/^\/jeux(?:\.html|\/.*)?$/i.test(gamesPath);
+  const gamesAsset=/^\/assets\/(?:games\/|games-library\.js$|games-library\.css$)/i.test(gamesPath);
+  if(gamesPage||gamesAsset){
+    const session=getCookie(request,'pig_games');
+    const secret=process.env.GAMES_SESSION_SECRET;
+    const payload=session&&secret?await verifyToken(session,secret):null;
+    if(payload?.purpose==='games-library')return next({headers:{'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow'}});
+    const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow'};
+    if(gamesAsset)return new Response('Access required',{status:401,headers});
+    const en=url.searchParams.get('lang')==='en';
+    const denied=url.searchParams.get('access')==='denied';
+    url.searchParams.delete('access');
+    const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const returnTo=escape(url.pathname+url.search);
+    return new Response(`<!doctype html><html lang="${en?'en':'fr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${en?'Games — Private access':'Jeux — Accès privé'} | PürInstinct Games</title><style>
+    *{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#0a0a0a;color:#f4f4ef;font:16px system-ui,sans-serif;padding:24px}main{width:min(100%,420px);border:1px solid #414141;padding:32px;background:#151515}a{color:#ccff00;text-decoration:none}h1{font-size:clamp(34px,8vw,52px);line-height:1;font-weight:900;font-style:italic;margin:26px 0 12px}p{color:#bbb;line-height:1.45}label{display:block;font-weight:700;margin:24px 0 8px}input{width:100%;font-size:22px;padding:14px;background:#0a0a0a;color:#fff;border:1px solid #777;border-radius:0}input:focus{outline:2px solid #ccff00}button{width:100%;background:#ccff00;color:#0a0a0a;font-size:16px;font-weight:800;border:0;padding:16px;margin-top:14px;cursor:pointer}.brand{font-weight:900;font-style:italic;letter-spacing:.06em}.brand span{color:#ccff00}.error{color:#ff9696}.back{display:inline-block;margin-top:24px;font-size:14px}</style></head><body><main><div class="brand">PÜRINSTINCT <span>GAMES</span></div><h1>${en?'GAMES':'JEUX'}</h1><p>${en?'Enter the access code to open the games library.':'Entre le code d’accès pour ouvrir la bibliothèque des jeux.'}</p><form action="/api/games-access" method="post"><input type="hidden" name="returnTo" value="${returnTo}"><label for="code">${en?'Access code':'Mot de passe'}</label><input id="code" name="code" type="password" inputmode="numeric" required autocomplete="off" maxlength="32" autofocus>${denied?`<p role="alert" class="error">${en?'Incorrect code. Try again.':'Mot de passe incorrect. Réessaie.'}</p>`:''}<button type="submit">${en?'ENTER':'ENTRER'} →</button></form><a class="back" href="/${en?'?lang=en':''}">← ${en?'Back to home':'Retour à l’accueil'}</a></main></body></html>`,{status:200,headers:{...headers,'Content-Type':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'}});
+  }
+  // Games zone illustrations are shared, non-sensitive public artwork.
+  if(/^\/assets\/homepage\/(?:vitesse|agilite|habiletes-manuelles|habiletes-au-pied|game-iq)\.png$/.test(pathname)){
+    const token=getCookie(request,'pig_games');
+    if(token&&process.env.GAMES_SESSION_SECRET&&(await verifyToken(token,process.env.GAMES_SESSION_SECRET))?.purpose==='games-library')return next();
+  }
+
   // Public TV entry: navigate to the existing read-only screen, never a moderator route.
   if(pathname==='/ecran'||pathname==='/ecran/'){const destination=new URL('https://pi-ecole-test.vercel.app/app/ecran');destination.search=url.search;return new Response(null,{status:307,headers:{Location:destination.href,'Cache-Control':'no-store'}});}
   // Public entry only; legacy nested station/kiosk routes retain their destination.
