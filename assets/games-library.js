@@ -4,11 +4,11 @@
 (() => {
   "use strict";
   const zones = [
-    {id:"vitesse",fr:"Vitesse",en:"Speed",image:"vitesse.png",introFr:"Réaction, accélération et vitesse de déplacement.",introEn:"Reaction, acceleration and movement speed."},
-    {id:"agilite",fr:"Agilité",en:"Agility",image:"agilite.png",introFr:"Coordination, changements de direction et contrôle du mouvement.",introEn:"Coordination, changes of direction and movement control."},
-    {id:"mains",fr:"Habiletés des mains",en:"Hand Skills",image:"habiletes-manuelles.png",introFr:"Contrôle, précision et coordination des mains.",introEn:"Control, accuracy and hand coordination."},
-    {id:"pieds",fr:"Habiletés des pieds",en:"Foot Skills",image:"habiletes-au-pied.png",introFr:"Contrôle, précision et coordination des pieds.",introEn:"Control, accuracy and foot coordination."},
-    {id:"iq",fr:"Game IQ",en:"Game IQ",image:"game-iq.png",introFr:"Observation, anticipation et prise de décision.",introEn:"Awareness, anticipation and decision making."},
+    {id:"vitesse",number:1,accent:"#ff650d",fr:"Vitesse",en:"Speed",image:"/assets/render-speed.jpg",introFr:"Réaction, accélération et vitesse de déplacement.",introEn:"Reaction, acceleration and movement speed."},
+    {id:"agilite",number:2,accent:"#00c7df",fr:"Agilité",en:"Agility",image:"/assets/render-agility.jpg",introFr:"Coordination, changements de direction et contrôle du mouvement.",introEn:"Coordination, changes of direction and movement control."},
+    {id:"pieds",number:3,accent:"#1765ff",fr:"Habiletés des pieds",en:"Foot Skills",image:"/assets/render-foot.jpg",introFr:"Contrôle, précision et coordination des pieds.",introEn:"Control, accuracy and foot coordination."},
+    {id:"mains",number:4,accent:"#ccff00",fr:"Habiletés des mains",en:"Hand Skills",image:"/assets/render-hand.jpg",introFr:"Contrôle, précision et coordination des mains.",introEn:"Control, accuracy and hand coordination."},
+    {id:"iq",number:5,accent:"#9747ff",fr:"Game IQ",en:"Game IQ",image:"/assets/render-iq.jpg",introFr:"Observation, anticipation et prise de décision.",introEn:"Awareness, anticipation and decision making."}
   ];
   // Replace these slots ONLY when each game's title, rules, media and safety are approved.
   const catalogue = zones.flatMap(zone => Array.from({length:3},(_,index)=>({
@@ -57,10 +57,11 @@
   };
   function pageTitle(fr,en){document.title=label(fr,en)+" | PürInstinct Games";}
   function zoneCard(zone){
-    return `<a class="library-zone" href="${href({zone:zone.id})}" aria-label="${escapeHtml(label(zone.fr,zone.en))}">
-      <img src="/assets/homepage/${zone.image}" loading="lazy" alt="">
-      <div class="library-zone-overlay"><span class="library-count">${label("03 JEUX","03 GAMES")}</span>
-      <h2>${escapeHtml(label(zone.fr,zone.en))}</h2><span class="library-linktext">${label("EXPLORER LA ZONE","EXPLORE ZONE")} <span aria-hidden="true">↗</span></span></div>
+    const title=label(zone.fr==="Game IQ"?"Zone Game IQ":"Zone "+zone.fr,zone.en==="Game IQ"?"Game IQ Zone":zone.en+" Zone");
+    return `<a class="library-zone" style="--zone-accent:${zone.accent}" href="${href({zone:zone.id})}" aria-label="${escapeHtml(title)}">
+      <div class="library-zone-visual"><img src="${zone.image}" loading="lazy" alt="${escapeHtml(label("Installation PürInstinct Games — "+zone.fr,"PürInstinct Games setup — "+zone.en))}"></div>
+      <div class="library-zone-overlay"><div class="library-zone-top"><span class="library-zone-number">${String(zone.number).padStart(2,"0")}</span><span class="library-count">${label("03 JEUX","03 GAMES")}</span></div>
+      <h2>${escapeHtml(title)}</h2><p class="library-zone-desc">${escapeHtml(label(zone.introFr,zone.introEn))}</p><span class="library-linktext">${label("EXPLORER LA ZONE","EXPLORE ZONE")} <span aria-hidden="true">↗</span></span></div>
     </a>`;
   }
   function gameCard(game){
@@ -225,7 +226,7 @@
       disclaimer.hidden=false;
       disclaimer.textContent=label("Découvre les jeux disponibles. Les autres tutoriels sont en préparation.","Discover the available games. Other tutorials are in preparation.");
       crumb.innerHTML=`<a href="${href()}">${label("Jeux","Games")}</a> / ${escapeHtml(label(zone.fr,zone.en))}`;
-      root.innerHTML=`<img class="library-zone-banner" src="/assets/homepage/${zone.image}" alt=""><div class="library-game-grid">${catalogue.filter(g=>g.zoneId===zone.id).map(gameCard).join("")}</div>`;
+      root.innerHTML=`<img class="library-zone-banner" src="${zone.image}" style="--zone-accent:${zone.accent}" alt="${escapeHtml(label(zone.fr,zone.en))}"><div class="library-game-grid">${catalogue.filter(g=>g.zoneId===zone.id).map(gameCard).join("")}</div>`;
       pageTitle(zone.fr,zone.en);
     }else{
       title.innerHTML=label("15 JEUX. <em>5 ZONES.</em> UNE EXPÉRIENCE.","15 GAMES. <em>5 ZONES.</em> ONE EXPERIENCE.");
