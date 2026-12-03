@@ -12,5 +12,6 @@
       "source": "/jeux/:zone/:game",
       "destination": "/jeux.html"
     }
-  ]
+  ],
+  "buildCommand": "unzip -o Ultimatum_Tag_Medias_Site.zip 'assets/games/ultimatum-tag/*' && test -s assets/games/ultimatum-tag/regles.jpg && for n in 00-introduction 01-equipes 02-chasse 03-touche 04-enchaine 05-retour-base 06-inversion 07-victoire; do test -s assets/games/ultimatum-tag/$n.mp4 || exit 1; done && rm -f Ultimatum_Tag_Medias_Site.zip"
 }
