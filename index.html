@@ -33,6 +33,31 @@
   <link rel="stylesheet" href="/assets/school-calendar.css?v=20261113">
   <script type="module" src="/assets/school-calendar.js?v=deployable-20261114"></script>
   <link rel="stylesheet" href="/assets/calendar-disclosure.css?v=20261114">
+<style id="pi-media-hub-style">
+#video-games.pi-media-hub{background:#0c0c0c;color:#f4f4ef;padding:clamp(32px,4vw,72px) 4%;scroll-margin-top:80px}
+#video-games .pi-media-inner{max-width:1560px;margin:auto}
+#video-games [lang="en"]{display:none}html[lang="en"] #video-games [lang="fr"]{display:none}html[lang="en"] #video-games [lang="en"]{display:inline}
+#video-games .pi-media-top{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.8fr) minmax(0,0.72fr);gap:clamp(14px,2vw,30px);align-items:start}
+#video-games .pi-media-intro{align-self:center}
+#video-games h2,#video-games h3{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.02;margin:0;color:#f4f4ef}
+#video-games h2{font-size:clamp(34px,4.3vw,74px)}#video-games h3{font-size:clamp(20px,2vw,32px);margin-top:10px}
+#video-games em{color:#ccff00;font-style:inherit}#video-games p{font-size:clamp(15px,1.4vw,22px);line-height:1.45;color:#ddd;margin:16px 0}
+#video-games .pi-media-films{display:grid;gap:20px;min-width:0}#video-games .pi-media-frame{aspect-ratio:16/9;border:1px solid #424b4c;border-radius:9px;background:linear-gradient(145deg,#18252b,#101416 58%,#111);position:relative;display:grid;place-items:center;overflow:hidden}
+#video-games .pi-media-feature .pi-media-frame{border-color:#728d18}#video-games .pi-media-kicker{color:#00d2df;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+#video-games .pi-media-frame .pi-media-kicker{position:absolute;top:12px;left:12px}#video-games .pi-media-wait{font-size:13px;font-weight:700;color:#c6c6c6;border:1px solid #545e5f;padding:7px 12px;border-radius:4px}
+#video-games .pi-media-concept{min-width:0}#video-games .pi-media-concept>.pi-media-kicker{margin-bottom:10px}
+#video-games .school-video-media{width:100%;max-width:none;margin:0;min-width:0}
+#video-games .school-video-stage{width:100%;max-width:none;aspect-ratio:9/16;position:relative;border:1px solid #465425;border-radius:9px;overflow:hidden;background:#101010;height:auto}
+#video-games .school-video-stage iframe,#video-games .school-video-stage button{width:100%;height:100%;position:absolute;inset:0;border:0}
+#video-games .school-video-stage img{width:100%;height:100%;object-fit:contain}
+#video-games .school-video-fallback{font-size:14px;display:block;text-align:center;margin-top:10px;color:#ddd}
+#video-games .pi-media-road{margin-top:40px;padding-top:26px;border-top:2px solid #ccff00}
+#video-games .pi-media-road header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px}#video-games .pi-media-road header p{max-width:460px;margin:0}
+#video-games .pi-media-episodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#video-games .pi-media-episodes h3{font-size:clamp(19px,1.8vw,28px)}
+@media(max-width:950px){#video-games .pi-media-top{grid-template-columns:minmax(0,1fr) minmax(0,.48fr)}#video-games .pi-media-intro{grid-column:1/-1}#video-games .pi-media-road header{display:block}#video-games .pi-media-road header p{margin-top:10px}#video-games .pi-media-episodes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#video-games .pi-media-top{grid-template-columns:1fr}#video-games .pi-media-concept{width:min(100%,280px);margin:8px auto 0}#video-games .pi-media-episodes{gap:10px}#video-games .pi-media-frame .pi-media-kicker{font-size:10px;top:8px;left:8px}#video-games .pi-media-wait{font-size:12px;padding:5px 8px}}
+</style>
 </head>
 <body>
 <nav class="nav" aria-label="Navigation principale">
@@ -136,13 +161,12 @@
  <footer class="logistics-pride"><p>UNE FIERTÉ POUR VOTRE ÉCOLE.</p><span>Un projet que les jeunes et les enseignants s’approprient.</span></footer>
 </section>
 
-<section class="school-section school-video" id="video-games" aria-labelledby="video-games-title">
-  <div class="school-video-layout">
-    <div class="school-video-copy">
-      <h2 id="video-games-title">Découvrez les PürInstinct Games</h2>
-      <p>Une expérience sportive à votre école, avec préparation, formation et accompagnement jusqu’aux Games.</p>
-    </div>
-    <div class="school-video-media">
+<section class="pi-media-hub" id="video-games" aria-labelledby="video-games-title">
+<div class="pi-media-inner">
+<div class="pi-media-top">
+<header class="pi-media-intro"><h2 id="video-games-title"><span lang="fr" data-i18n>DÉCOUVREZ LES PÜRINSTINCT <em>GAMES.</em></span><span lang="en" data-i18n>DISCOVER THE PÜRINSTINCT <em>GAMES.</em></span></h2><p><span lang="fr" data-i18n>Une expérience sportive pour les jeunes, dans nos écoles et nos communautés.</span><span lang="en" data-i18n>A sports experience for young people, in our schools and communities.</span></p><a class="games-cta" href="#parcours"><span lang="fr" data-i18n>Découvrir le programme scolaire</span><span lang="en" data-i18n>Discover the school program</span></a></header>
+<div class="pi-media-films"><article class="pi-media-pending pi-media-feature"><div class="pi-media-frame"><span class="pi-media-kicker"><span lang="fr" data-i18n>Film officiel · 3 min</span><span lang="en" data-i18n>Official film · 3 min</span></span><span class="pi-media-wait"><span lang="fr" data-i18n>À venir</span><span lang="en" data-i18n>Coming soon</span></span></div><h3><span lang="fr" data-i18n>La vision 2027–2031</span><span lang="en" data-i18n>The 2027–2031 vision</span></h3></article><article class="pi-media-pending "><div class="pi-media-frame"><span class="pi-media-kicker"><span lang="fr" data-i18n>Teaser</span><span lang="en" data-i18n>Teaser</span></span><span class="pi-media-wait"><span lang="fr" data-i18n>À venir</span><span lang="en" data-i18n>Coming soon</span></span></div><h3><span lang="fr" data-i18n>Le teaser officiel</span><span lang="en" data-i18n>The official teaser</span></h3></article></div>
+<article class="pi-media-concept"><div class="pi-media-kicker"><span lang="fr" data-i18n>Projection conceptuelle · IA</span><span lang="en" data-i18n>Concept visualization · AI</span></div><div class="school-video-media">
       <div class="school-video-stage" id="school-video-stage">
         <button class="school-video-play" id="school-video-play" type="button" aria-label="Lire la vidéo">
           <img id="school-video-poster" src="https://i.ytimg.com/vi/chfQomu8rZ4/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
@@ -153,10 +177,10 @@
       <p id="school-video-fullscreen-status" role="status" hidden>Le plein écran est indisponible dans ce navigateur.</p>
       <p id="school-video-failure" role="status" hidden>La lecture intégrée est indisponible. Utilisez le lien YouTube.</p>
       <a class="school-video-fallback" href="https://www.youtube.com/shorts/chfQomu8rZ4" target="_blank" rel="noopener noreferrer">Voir sur YouTube</a>
-    </div>
-    <div class="school-video-actions"><a class="games-cta" href="#parcours">Découvrir le programme scolaire</a></div>
-  </div>
-</section>
+    </div><h3><span lang="fr" data-i18n>Imaginez les Games.</span><span lang="en" data-i18n>Imagine the Games.</span></h3></article>
+</div>
+<div class="pi-media-road"><header><h2>ROAD TO <em>THE GAMES.</em></h2><p><span lang="fr" data-i18n>Suivez la naissance du mouvement. Sur le terrain, dans nos écoles.</span><span lang="en" data-i18n>Follow the birth of the movement. On the field, in our schools.</span></p></header><div class="pi-media-episodes"><article class="pi-media-pending "><div class="pi-media-frame"><span class="pi-media-kicker"><span lang="fr" data-i18n>Capsule 01</span><span lang="en" data-i18n>Episode 01</span></span><span class="pi-media-wait"><span lang="fr" data-i18n>À venir</span><span lang="en" data-i18n>Coming soon</span></span></div><h3><span lang="fr" data-i18n>Les premiers essais</span><span lang="en" data-i18n>First trials</span></h3></article><article class="pi-media-pending "><div class="pi-media-frame"><span class="pi-media-kicker"><span lang="fr" data-i18n>Capsule 02</span><span lang="en" data-i18n>Episode 02</span></span><span class="pi-media-wait"><span lang="fr" data-i18n>À venir</span><span lang="en" data-i18n>Coming soon</span></span></div><h3><span lang="fr" data-i18n>En plein gymnase</span><span lang="en" data-i18n>Inside the gym</span></h3></article><article class="pi-media-pending "><div class="pi-media-frame"><span class="pi-media-kicker"><span lang="fr" data-i18n>Capsule 03</span><span lang="en" data-i18n>Episode 03</span></span><span class="pi-media-wait"><span lang="fr" data-i18n>À venir</span><span lang="en" data-i18n>Coming soon</span></span></div><h3><span lang="fr" data-i18n>Les exercices</span><span lang="en" data-i18n>The drills</span></h3></article><article class="pi-media-pending "><div class="pi-media-frame"><span class="pi-media-kicker"><span lang="fr" data-i18n>Capsule 04</span><span lang="en" data-i18n>Episode 04</span></span><span class="pi-media-wait"><span lang="fr" data-i18n>À venir</span><span lang="en" data-i18n>Coming soon</span></span></div><h3><span lang="fr" data-i18n>Les coulisses</span><span lang="en" data-i18n>Behind the scenes</span></h3></article></div></div>
+</div></section>
 <section class="school-section school-journey" id="parcours" aria-labelledby="journey-title">
   <span id="deploiement" class="journey-anchor" aria-hidden="true"></span>
   <header class="journey-heading">
