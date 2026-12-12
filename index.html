@@ -125,6 +125,55 @@
 .hero-budget-link{display:inline-block;margin-top:.45rem;padding:.45rem 0;color:#fff;font-size:.95rem;font-weight:700;text-decoration:underline;text-underline-offset:.24em}
 .hero-budget-link:hover,.hero-budget-link:focus-visible{color:#24d7e6}
 </style>
+<style id="pi-visual-phase-1">
+/* Phase 1 — reversible visual layer; no content or behavior changes. */
+.school-home{--pi-night:#0a0a0a;--pi-white:#f4f4ef;--pi-cyan:#00d2df;--lime:#ccff00;background:#0a0a0a;color:#f4f4ef}
+.school-home :is(.school-journey,.school-logistics,.school-wristband,.school-calendar,.school-offer,.school-contact-section){background:#0a0a0a}
+.school-home :is(.school-logistics,.school-journey,.school-wristband,.school-calendar,.school-contact-section){border-top:1px solid #ffffff16;padding-block:clamp(28px,4vw,60px)}
+.school-home :is(.journey-heading p,.school-intro p,.offer-description,.offer-subtitle,.wristband-intro,.estimate-heading>p,.estimate-note,.contact-note,.logistics-heading p,.calendar-disclosure-subtitle){font-style:normal;line-height:1.45}
+.school-home :is(.journey-heading p,.offer-description,.estimate-heading>p,.logistics-heading p){font-weight:500;color:#d2d2ce}
+.school-home :is(.school-button,.games-cta,.estimate-cta){border-radius:6px;box-shadow:none;font-style:normal}
+.school-home .school-intro .school-button{background:#ccff00;color:#0a0a0a;border-radius:6px}
+.school-home .school-button-yellow{background:#ccff00;color:#0a0a0a}
+.school-home .school-card{border:1px solid #ffffff24;border-radius:10px;background:#141414;box-shadow:none}
+.school-home .school-card:hover{box-shadow:none;transform:translateY(-2px)}
+.school-home .school-journey .journey-card{background:none;border:0;filter:none;box-shadow:none}
+.school-home .school-journey .journey-shell{background:#ffffff20;padding:1px;clip-path:none;border-radius:10px;overflow:hidden}
+.school-home .school-journey .journey-visual{clip-path:none;border-radius:9px 9px 0 0}
+.school-home .school-journey .journey-copy{clip-path:none;background:#141414;border-radius:0 0 9px 9px}
+.school-home .journey-number{color:#ccff00;border-right:1px solid #ffffff25}
+.school-home .school-journey .journey-copy p{border-top:1px solid #ffffff20;font-style:normal}
+.school-home .journey-heading h2::before,.school-home .journey-heading h2::after{background:#ffffff24;height:1px}
+.school-home .school-logistics .logistics-costs{border-color:#ffffff24;border-width:1px}
+.school-home .school-logistics .logistics-pride p::after{height:2px;transform:none;width:64px}
+.school-home .school-wristband .wristband-app-previews::before{box-shadow:none;background:#ffffff40}
+.school-home .school-calendar button{background:#151515;border-color:#ffffff35;border-radius:6px}
+.school-home .school-calendar button[aria-pressed=true],.school-home .school-calendar .calendar-action{background:#ccff00;color:#0a0a0a;border-color:#ccff00}
+.school-home .school-calendar .calendar-event{background:#171b1c}
+.school-home .school-estimator .estimate-grid{background:#151515;border-radius:10px;border-color:#ffffff24}
+.school-home .school-estimator .estimate-result{border-radius:6px}
+.school-home .school-estimator .estimate-heading h3::after{height:3px;width:70px;transform:none}
+.school-home .school-estimator .estimate-amount p{font-style:normal}
+.school-home .funding-banner{background:#161616;color:#f4f4ef;border:1px solid #ffffff24;border-radius:8px}
+.school-home .funding-card{border-radius:8px;border-color:#ffffff24}
+.school-home .funding-label::after{height:2px;width:42px}
+.school-home .funding-plus{background:#ccff00;color:#0a0a0a}
+.school-home :is(.service-card,.offer-frame,.schools-contact){border-radius:8px;box-shadow:none}
+.school-home #video-games.pi-media-hub{background:#0a0a0a;padding-block:clamp(24px,3vw,46px)}
+.school-home #video-games .pi-media-intro p,.school-home #video-games .pi-media-road header p{font-style:normal;color:#f4f4ef}
+.school-home #video-games .pi-media-frame,.school-home #video-games .pi-media-concept{background:#141414;border-color:#ffffff25;border-radius:8px}
+.school-home #video-games .pi-media-feature .pi-media-frame{border-color:#ffffff35}
+.school-home #video-games .pi-media-kicker{color:#f4f4ef}
+.school-home #video-games .pi-media-road{border-top:1px solid #ffffff25;margin-top:clamp(20px,2.5vw,36px);padding-top:20px}
+.school-home #video-games .pi-media-episodes .pi-rolodex{background:#111;border-color:#ffffff20;border-radius:8px}
+.school-home #video-games .pi-ro-label{background:transparent;color:#f4f4ef;transform:none;font-style:normal;padding:3px 0}
+.school-home #video-games .pi-tile{border-color:#ffffff35;border-radius:6px;box-shadow:0 4px 12px #0006}
+.school-home #video-games .pi-ring{box-shadow:none;border-width:1px}
+.school-home #video-games .pi-ro-controls button{border-color:#ffffff30;background:#151515}
+.school-home #video-games .pi-progress{height:2px}
+.school-home #video-games .pi-hint{color:#b8b8b4;letter-spacing:.07em}
+.school-home :is(a,button,input,select,summary):focus-visible{outline:2px solid #ccff00;outline-offset:3px}
+</style>
 </head>
 <body>
 <nav class="nav" aria-label="Navigation principale">
