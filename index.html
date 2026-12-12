@@ -57,6 +57,32 @@
 #video-games .pi-media-episodes h3{font-size:clamp(19px,1.8vw,28px)}
 @media(max-width:950px){#video-games .pi-media-top{grid-template-columns:minmax(0,1fr) minmax(0,.48fr)}#video-games .pi-media-intro{grid-column:1/-1}#video-games .pi-media-road header{display:block}#video-games .pi-media-road header p{margin-top:10px}#video-games .pi-media-episodes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){#video-games .pi-media-top{grid-template-columns:1fr}#video-games .pi-media-concept{width:min(100%,280px);margin:8px auto 0}#video-games .pi-media-episodes{gap:10px}#video-games .pi-media-frame .pi-media-kicker{font-size:10px;top:8px;left:8px}#video-games .pi-media-wait{font-size:12px;padding:5px 8px}}
+
+/* Compact editorial layout: preserve native video ratios. */
+#video-games.pi-media-hub{padding:clamp(18px,2vw,32px) 4%}
+#video-games .pi-media-top{grid-template-columns:minmax(0,5fr) minmax(0,2fr) minmax(0,1.4fr);gap:clamp(12px,1.5vw,24px);align-items:start}
+#video-games .pi-media-intro{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px}
+#video-games .pi-media-intro h2{font-size:clamp(28px,3vw,50px)}
+#video-games .pi-media-intro p{display:none}
+#video-games .pi-media-intro .games-cta{font-size:14px;padding:9px 13px;flex-shrink:0}
+#video-games .pi-media-films{display:contents}
+#video-games .pi-media-feature .pi-media-frame{max-height:clamp(200px,38vh,410px);width:auto;aspect-ratio:16/9;margin-inline:auto}
+#video-games .pi-media-feature h3{font-size:clamp(22px,2vw,32px)}
+#video-games .pi-media-concept>.pi-media-kicker{font-size:10px;margin-bottom:5px}
+#video-games .pi-media-concept .school-video-stage{max-height:clamp(180px,30vh,310px);width:auto;aspect-ratio:9/16;margin-inline:auto}
+#video-games .school-video-play-label{gap:4px;font-size:12px}
+#video-games .school-video-play-icon{width:36px;height:36px;font-size:15px}
+#video-games .school-video-fallback{font-size:12px;margin-top:4px}
+#video-games .pi-media-top h3{font-size:clamp(17px,1.5vw,25px);margin-top:6px}
+#video-games .pi-media-road{margin-top:20px;padding-top:12px}
+#video-games .pi-media-road header{margin-bottom:12px;gap:12px}
+#video-games .pi-media-road h2{font-size:clamp(26px,2.8vw,46px)}
+#video-games .pi-media-road header p{font-size:clamp(13px,1vw,17px)}
+#video-games .pi-media-episodes{gap:12px}
+#video-games .pi-media-episodes .pi-media-frame{max-height:clamp(90px,17vh,175px)}
+#video-games .pi-media-episodes h3{font-size:clamp(15px,1.4vw,23px);margin-top:5px}
+@media(max-width:950px){#video-games .pi-media-top{grid-template-columns:minmax(0,1fr) minmax(0,.65fr)}#video-games .pi-media-feature{grid-column:1/-1}#video-games .pi-media-feature .pi-media-frame{max-height:none;width:100%}#video-games .pi-media-intro{flex-wrap:wrap}#video-games .pi-media-road header{display:block}#video-games .pi-media-episodes .pi-media-frame{max-height:none}}
+@media(max-width:540px){#video-games .pi-media-intro h2{font-size:32px}#video-games .pi-media-top{gap:12px}#video-games .pi-media-concept{width:100%;margin:0}#video-games .pi-media-concept .school-video-stage{max-height:210px}#video-games .pi-media-road{margin-top:18px}#video-games .pi-media-road header p{margin-top:5px}}
 </style>
 </head>
 <body>
