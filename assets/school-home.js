@@ -136,6 +136,7 @@ window.addEventListener("pagehide", event => {
 });
 
 // Compact estimate: current visible inputs are the only calculation state.
+if(document.getElementById('configuration')){
 const commercial = window.piSchoolCommercial;
 const estimator = commercial.estimator;
 const estimateRoot = document.getElementById('configuration');
@@ -194,6 +195,7 @@ estimateRoot.addEventListener('click',event=>{
 document.addEventListener('pi:language',updateEstimate);
 updateEstimate();
 
+}
 const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 if (motion.matches && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver(entries => {
